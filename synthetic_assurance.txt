@@ -1,0 +1,11 @@
+FICTIONAL SOC 2-STYLE EXCERPT — NOT AN AUDITOR REPORT
+Report period start: 2025-01-01
+Report period end: 2025-12-31
+Opinion: Illustrative only; no actual audit opinion
+Scope: Fictional hosted analytics service
+Exceptions: Incident notification deadline absent
+Complementary user entity controls: Customer manages user access
+Subservice organizations: Fictional hosting provider
+Privileged administrators authenticate using MFA.
+Security logs are retained for 90 days and monitored daily.
+The vendor has no documented incident notification deadline.
