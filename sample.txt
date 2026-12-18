@@ -1,0 +1,4 @@
+FICTIONAL ASSURANCE EXCERPT — NOT A SOC 2 REPORT
+Privileged administrators authenticate using MFA.
+Security logs are retained for 90 days and monitored daily.
+The vendor has no documented incident notification deadline.
