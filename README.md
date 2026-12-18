@@ -13,3 +13,10 @@ Run `python -m unittest -v`. The synthetic example has expected human labels: ac
 
 ## Limitations and roadmap
 Three illustrative controls, not a full SOC 2 control framework. No PDF ingestion, n8n integration, persistent database, authentication, or production-grade prompt injection protection. The API receives the entered evidence. Next steps: expand synthetic benchmark, measure per-control precision/recall and analyst agreement, add document parsing, secure storage and authenticated approval.
+
+## Version 0.2 — vendor intelligence and workflow starter
+Install with `pip install -r requirements-v2.txt`, then run `streamlit run vendor_demo.py`. The original app remains available. The new interface adds a three-factor illustrative vendor tier, text-based PDF ingestion (5 MB / 100 pages), labeled assurance metadata extraction, and analyst review export. Metadata parsing expects labeled lines and does not interpret arbitrary SOC 2 reports. Scanned PDFs are unsupported. The fictional assurance excerpt is not an audit report.
+
+Import [n8n/vendor-intake.json](n8n/vendor-intake.json) for a separate manual-trigger intake and risk triage workflow. It creates a review queue payload, not persistent tasks, and does not call the Python AI engine. See [workflow instructions](n8n/README.md).
+
+Run `python -m unittest -v` for original and new tests. New tests, PDF/UI execution, live LLM calls and n8n import have not yet been executed in this development session. No accuracy or production readiness claims. All evidence must be synthetic. AI-assisted development; human verification required.
