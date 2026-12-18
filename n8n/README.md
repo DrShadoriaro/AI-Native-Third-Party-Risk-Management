@@ -1,0 +1,2 @@
+# Workflow starter
+Import vendor-intake.json into n8n and execute manually. It generates fictional intake data, calculates a provisional tier, and creates a review task payload. It never approves vendors. No credentials or external services required. This is an untested import template, not a deployed workflow. The Python AI engine is separate; API integration, persistent tasks, notifications and authenticated approvals are future work.
