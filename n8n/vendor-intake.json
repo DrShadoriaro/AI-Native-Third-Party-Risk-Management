@@ -1,0 +1,70 @@
+{
+  "name": "Synthetic vendor intake — human review required",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{vendor:'Fictional Analytics',sensitive_data:true,privileged_access:false,critical_service:true,evidence:'Privileged administrators authenticate using MFA. No documented incident notification deadline.'}}];"
+      },
+      "id": "sample",
+      "name": "Synthetic intake",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:v})=>({json:{...v,tier:['sensitive_data','privileged_access','critical_service'].some(k=>typeof v[k]!=='boolean')?'unclassified':v.privileged_access||v.critical_service?'high':v.sensitive_data?'medium':'low',status:'pending_human_review',vendor_approval:'not granted',tasks:[{action:'Review assurance scope and exceptions'},{action:'Validate control evidence'},{action:'Record analyst decision and remediation'}]}}));"
+      },
+      "id": "triage",
+      "name": "Risk triage and review queue",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic intake",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic intake": {
+      "main": [
+        [
+          {
+            "node": "Risk triage and review queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
